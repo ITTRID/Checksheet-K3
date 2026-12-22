@@ -58,8 +58,17 @@ body{background:#f3f6fa;color:#1e293b;font-family:Arial,sans-serif}
 <div class="col-lg-7"><label class="form-label">Isi Masalah</label><textarea id="problem" class="form-control mb-3" rows="4" placeholder="Jelaskan kondisi yang tidak sesuai standar..."></textarea><label class="form-label">Perbaikan / Countermeasure</label><textarea id="repair" class="form-control" rows="4" placeholder="Jelaskan tindakan perbaikan..."></textarea></div>
 </div></div></section>
 <section class="panel"><div class="panel-head"><i class="bi bi-journal-check me-2"></i>Riwayat Revisi / Persetujuan</div><div class="panel-body">
-<div class="table-responsive"><table class="table table-bordered" id="revisionTable"><thead><tr><th style="width:55px">No</th><th>Tgl / Bln / Thn</th><th>Isi Revisi</th><th>Disetujui</th><th>Dicek</th><th>Dibuat</th><th style="width:55px"></th></tr></thead><tbody id="revisionBody"></tbody></table></div>
-<button class="btn btn-sm btn-outline-primary" type="button" onclick="addRevision()"><i class="bi bi-plus-lg"></i> Tambah baris revisi</button>
+<div class="table-responsive"><table class="table table-bordered" id="revisionTable"><thead><tr><th style="width:55px">No</th><th>Tgl / Bln / Thn</th><th>Isi Revisi</th><th>Disetujui</th><th>Dicek</th><th>Dibuat</th></tr></thead><tbody id="revisionBody">
+<tr>
+<td class="text-center fw-semibold">1</td>
+<td><input class="form-control form-control-sm" value="07 Jan 2023" readonly></td>
+<td><input class="form-control form-control-sm" value="Pembuatan dokumen baru" readonly></td>
+<td><input class="form-control form-control-sm" value="ANISA" readonly></td>
+<td><input class="form-control form-control-sm" value="" readonly></td>
+<td><input class="form-control form-control-sm" value="EKI" readonly></td>
+</tr>
+</tbody></table></div>
+<div class="hint">Riwayat revisi merupakan data tetap sesuai dokumen master.</div>
 </div></section>
 <div class="actionbar d-flex flex-wrap align-items-center justify-content-between gap-2">
 <div class="hint"><i class="bi bi-file-earmark-excel text-success me-1"></i>Export menghasilkan file .xlsx dengan layout checksheet.</div>
@@ -83,12 +92,10 @@ const items=[
 ];
 const body=document.getElementById('checkBody');
 items.forEach((it,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="text-center">${i+1}</td><td>${it[0]}</td><td>${it[1]}</td><td>${it[2]}</td>`+months.map((m,j)=>`<td class="month-cell"><select aria-label="${it[0]} ${m}" class="form-select form-select-sm status-select" data-item="${i}" data-month="${j}"><option value="">—</option><option value="OK">✓ OK</option><option value="NG">✕ NG</option></select></td>`).join('');body.appendChild(tr)});
-function addRevision(){const b=document.getElementById('revisionBody'),n=b.rows.length+1,r=b.insertRow();r.innerHTML=`<td class="text-center">${n}</td><td><input class="form-control form-control-sm" type="date"></td><td><input class="form-control form-control-sm" placeholder="Isi revisi"></td><td><input class="form-control form-control-sm" placeholder="Nama"></td><td><input class="form-control form-control-sm" placeholder="Nama"></td><td><input class="form-control form-control-sm" placeholder="Nama"></td><td><button class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove();renumberRevision()" type="button"><i class="bi bi-trash"></i></button></td>`}
-function renumberRevision(){[...document.querySelectorAll('#revisionBody tr')].forEach((r,i)=>r.cells[0].textContent=i+1)}
-addRevision();
+
 const yearEl=document.getElementById('year');yearEl.value=new Date().getFullYear();document.getElementById('yearLabel').textContent=yearEl.value;yearEl.addEventListener('input',()=>document.getElementById('yearLabel').textContent=yearEl.value);
 document.querySelectorAll('.status-select').forEach(s=>s.addEventListener('change',()=>{s.classList.toggle('ok',s.value==='OK');s.classList.toggle('ng',s.value==='NG')}));
-function resetForm(){if(confirm('Kosongkan seluruh isian checksheet?')){document.querySelectorAll('input,textarea,select').forEach(x=>{if(x.id==='year')return;x.value='';x.classList.remove('ok','ng')});document.getElementById('revisionBody').innerHTML='';addRevision();}}
+function resetForm(){if(confirm('Kosongkan seluruh isian checksheet?')){document.querySelectorAll('input,textarea,select').forEach(x=>{if(x.id==='year')return;x.value='';x.classList.remove('ok','ng')});}}
 function val(id){return document.getElementById(id).value||''}
 async function exportExcel(){
  if(!val('aparNo').trim()||!val('location').trim()||!val('year').trim()){alert('Mohon isi No. APAR, Lokasi, dan Tahun Pemeriksaan terlebih dahulu.');return}
